@@ -66,10 +66,14 @@ async function load_page() {
                             let ref = {};
                             let E = 0;  // error count
                             let C = 0;  // correct alignment count
+                            let source_c = {};
+                            let error_c = {};
                             for ( const a of comp_json.similarities ) {
                                 let end = a.start1+a.text.length;
-                                for ( let i = a.start1,j=a.start2; i<end; i++,j++ )
+                                for ( let i = a.start1,j=a.start2; i<end; i++,j++ ){
                                     comp[i.toString()] = j;
+                                    source_c[i.toString()] = a.text.length;
+                                }
                             }
                             for ( const b of ref_json.similarities ) {
                                 let end = b.start1+b.text.length;
@@ -79,15 +83,27 @@ async function load_page() {
                             // so now we have 2 objects, ref and comp, indexed by 
                             // the offsets of the aligned characters
                             let R = Object.keys(ref).length;    // ref alignment count
-                            for ( const key in Object.keys(comp) ) {
+                            for ( const key of Object.keys(comp) ) {
                                 if ( Object.hasOwn(ref,key) && ref[key] == comp[key] )
                                     C++;
-                                else
+                                else {
                                     E++;
+                                    error_c[key] = source_c[key];
+                                }
                             }
                             let score = 100*(C-E)/R;
                             document.getElementById("score_value").value = score.toFixed(2)+'%';
                             success = true;
+                            // print statistics
+                            sizes = [];
+                            for ( let i=0;i<100;i++ )
+                                sizes.push(0);
+                            for ( let key in Object.keys(error_c) ) {
+                                if ( error_c[key] < 100 )
+                                    sizes[error_c[key]]++;
+                            }
+                            for ( let i=1;i<sizes.length;i++ )
+                                console.log("size "+i+"="+sizes[i]);
                         }
                     }
                 }
