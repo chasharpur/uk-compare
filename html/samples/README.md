@@ -19,11 +19,16 @@ text of the layer of the version within which it is situated. A layer file can o
 contain the elements &lt;p&gt; and &lt;span&gt;. A description of what a layer is 
 is provided below.
 
-5. Create an index file index.json, also at the top level of your sample directory. The 
+5. Ensure that *every* index.html file contains only UNIX line ending (LF)
+and that all DOS line-endings (CRLF) has been converted to LF. To search use
+`grep -U $'\r'` index.html and to convert use `dos2unix index.html`. Clear the browser 
+cache to ensure that only unix files are loaded if you had previously loaded one.
+
+6. Create an index file index.json, also at the top level of your sample directory. The 
 format is described below, but you can copy it from the examples in harpur or 
 digital_variants.
 
-6. Add the name of your sample directory to the master index.json file in the top 
+7. Add the name of your sample directory to the master index.json file in the top 
 level of samples. It is just a JSON array of quoted names. It will then appear in 
 the sample dropdown of test rig.
 

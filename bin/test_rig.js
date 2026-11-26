@@ -230,7 +230,7 @@ async function change_layer(e,side) {
 	let layer_opt = layer_select.options[layer_select.selectedIndex];
 	// must also reload other side, as it contains dels or adds
 	let other_layer_select = document.getElementById(other_side+"_layers");
-	let other_layer_opt = layer_select.options[other_layer_select.selectedIndex];
+	let other_layer_opt = other_layer_select.options[other_layer_select.selectedIndex];
 	// save this layer menu selection
 	localStorage.setItem(side+'_layer',layer_select.value);
 	// load the two sides

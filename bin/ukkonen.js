@@ -990,9 +990,30 @@ export function ukkonen_compare(lhs,rhs) {
     check_memory_usage();
     return alignments;
 }
+//ukkonen_compare("is strung too high","too high is strung");
 /*ukkonen_compare(left_html,right_html);
 for ( const a of alignments ) {
     let a_end = a.start1+a.text.length;
     console.log(a.start1+":"+a_end+"="+a.text+";/* mum="+a.mum);
 }*/
+/**
+ * build and print a tree
 
+node_id=0;
+current = null;
+debug_code = false;
+old_j = 0;
+old_beta = {};
+debug_tree = "";
+e = 0;
+links = null;
+str = 'banana#';
+root = node_create( 0, 0 );
+f = node_create_leaf( 0 );
+node_add_child( root, f );
+for ( let i=1; i<str.length; i++ ) {
+    phase(i);
+}
+set_e( root );
+print_tree(root);
+ */

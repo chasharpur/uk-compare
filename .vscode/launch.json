@@ -6,7 +6,7 @@
     "configurations": [
         {
             "name": "test",
-            "program": "${workspaceFolder}/bin/test.js",
+            "program": "${workspaceFolder}/bin/ukkonen.js",
             "request": "launch",
             "skipFiles": [
                 "<node_internals>/**"
