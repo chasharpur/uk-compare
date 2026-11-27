@@ -1,6 +1,13 @@
 # How to adapt uk-compare to your edition
-You only need to create a page displaying two versions of your work. 
-Give them IDs so you can fetch their HTML contents:
+You need to include ukkonen.js, html\_strip.js and optionally synchro\_scroll.js, which can be 
+found in the bin directory, in your HTML <head> element:
+
+    <script src="html_strip.js"></script>
+    <script type="module" src="ukkonen.js"></script>
+    <script src="synchro_scroll.js"></script>
+
+In the body of your page you will need two <div> elements to hold the left and right sides of 
+the comparison. Give them IDs so you can fetch their HTML contents:
 
     let lhs_html = de_entify(document.getElementById("lhs_body").innerHTML);
     let rhs_html = de_entify(document.getElementById("rhs_body").innerHTML);
@@ -26,11 +33,16 @@ Now we add them to the original HTML:
 The 1 and 2 parameters control whether to compute for the left (1) or 
 right (2) sides.
 
-Finally, fit the recomputed HTML back into the two elements from 
+Next, fit the recomputed HTML back into the two elements from 
 whence they came:
 
     document.getElementById("lhs_body").innerHTML = lhs_html;
     document.getElementById("rhs_body").innerHTML = rhs_html;
 
-The rest: selecting which versions to compare and when to activate the 
+Finally, if you want the synchro-scrolling turned on, you will need to build the scroll-tables:
+
+    synchro_scroller.build_scroll_tables("lhs_body","rhs_body");
+
+## The rest
+Selecting which versions to compare and when to activate the 
 comparison is left as an exercise for the reader.
