@@ -1,12 +1,12 @@
 # How to adapt uk-compare to your edition
 You need to include ukkonen.js, html\_strip.js and optionally synchro\_scroll.js, which can be 
-found in the bin directory, in your HTML <head> element:
+found in the bin directory, in your HTML &lt;head&gt; element:
 
     <script src="html_strip.js"></script>
     <script type="module" src="ukkonen.js"></script>
     <script src="synchro_scroll.js"></script>
 
-In the body of your page you will need two <div> elements to hold the left and right sides of 
+In the body of your page you will need two &lt;div&gt; elements to hold the left and right sides of 
 the comparison. Give them IDs so you can fetch their HTML contents:
 
     let lhs_html = de_entify(document.getElementById("lhs_body").innerHTML);
