@@ -215,17 +215,14 @@ developed that would recognise areas between which there were many
 transpositions, identify these as transposed blocks and 
 treat the distant moves in the same location as if they were local.
 
-A third enhancement would be to add the progressive alignment method of 
-nmerge to test against uk-compare, in much the same way that CollateX 
-has several alignment alternatives, including progressive alignment (the 
-Dekker method). However, nmerge was written in Java and so would need to be 
-first translated into Javascript and tested.
-
 ## Installation
 Download the release or clone the repository, then move it inside a web 
 server's documents root. Navigate to index.html. There is a 
 [demo site](https://uk-compare.ecdosis.org) 
 that already implements the most recent version of the code.
+
+## Adaptation
+To learn how to adapt uk-compare to your site read ADAPTING.md 
 
 [1] Ukkonen, E. (1995). "On-line construction of suffix trees" (PDF). 
 Algorithmica. 14 (3): 249–260
