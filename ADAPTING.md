@@ -1,9 +1,15 @@
 # How to adapt uk-compare to your edition
-You need to include ukkonen.js, html\_strip.js and optionally synchro\_scroll.js, which can be 
-found in the bin directory, in your HTML &lt;head&gt; element:
+A minimal implementation of uk-compare can be found at https://uk-compare.ecdosis.org/html/minimal.html, or in the html directory of the uk-compare repository. The features of this file are described below:
+
+You need to add html\_strip.js, refine_tree.js and optionally synchro\_scroll.js, which can be found in the bin directory, to your HTML &lt;head&gt; element:
 
     <script src="html_strip.js"></script>
-    <script type="module" src="ukkonen.js"></script>
+    <script src="../bin/html_strip.js"></script>
+	<script src="../bin/synchro_scroll.js"></script>
+	<script type="module">
+	  import { calc_alignments } from '../bin/refine_tree.js';
+	  window.calc_alignments = calc_alignments;
+	</script>
     <script src="synchro_scroll.js"></script>
 
 In the body of your page you will need two &lt;div&gt; elements to hold the left and right sides of 

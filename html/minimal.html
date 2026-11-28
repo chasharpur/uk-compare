@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+ <title>Minimal implementation</title>
+<style>
+/* formats for displaying differences */
+.deleted { color: red; }
+.added { color: deepskyblue; }
+.transposed {color: green; }
+/* layout of blocks on page */
+#container {
+	width:100%;
+}
+#lhs {
+	float:left;
+	width:50%;
+	border: thin solid black;
+	box-sizing: border-box;
+}
+#lhs + #rhs {
+	float:right;
+	width:50%;
+	border: thin solid black;
+	border-left:0;
+	box-sizing: border-box;
+}
+#lhs,#rhs {
+    padding-left:1em;
+}
+#container label {
+	padding:0.5em;
+}
+#lhs_body,#rhs_body {
+	overflow-y: auto;
+  	overflow-x: hidden;
+}
+/* formats for text */
+span.page {;display:none}
+.title, .subtitle, .parthead {text-align: center;margin: 0.75em auto 0.75em auto; }
+.title { font-weight: normal; font-size: 1.125em; white-space:pre}
+p.stanza {margin-top: 10px; margin-bottom:10px;white-space:pre;margin-left:auto;margin-right:auto;word-wrap:normal}
+span.line {margin:0;padding-left:2em;text-indent:-2em;display:inline-block;white-space: pre-line;}
+span.line-indent1 {margin:0;padding-left:3em;text-indent:-2em;display:inline-block;white-space: pre-line;}
+.parthead {font-size: 1.125em;white-space:pre;}
+span.unclear { border-bottom: 2px dotted #bbb; text-decoration: none; }
+</style>
+<script src="../bin/html_strip.js"></script>
+<script src="../bin/synchro_scroll.js"></script>
+<script type="module">
+  import { calc_alignments } from '../bin/refine_tree.js';
+  window.calc_alignments = calc_alignments;
+</script>
+<script>
+async function reload_page() {
+	let lhs_html = de_entify(document.getElementById("lhs_body").innerHTML);
+    let rhs_html = de_entify(document.getElementById("rhs_body").innerHTML);
+    let lhs_text = html_strip(lhs_html);
+    let rhs_text = html_strip(rhs_html);
+    similarities = calc_alignments(lhs_text,rhs_text);
+    lhs_html = html_add_diffs(similarities,lhs_html,1);
+    rhs_html = html_add_diffs(similarities,rhs_html,2);
+    document.getElementById("lhs_body").innerHTML = lhs_html;
+    document.getElementById("rhs_body").innerHTML = rhs_html;
+    synchro_scroller.build_scroll_tables("lhs_body","rhs_body");
+}
+window.addEventListener("load", reload_page);
+</script>
+</head>
+<body>
+<div id="container"><div id="lhs"><div id="lhs_body"><span class="page">5a</span>
+<p class="title">[BE PATIENT WITH A FOOL]</p>
+<p class="stanza"><span class="line">The wise man’s patience is the Fool’s mere due,</span>
+<span class="line-indent1">For the same reason that it vain would be</span>
+<span class="line">To look for color where no light shines through,</span>
+<span class="line-indent1">Or cast a stone up at a fruitless tree.</span></p>
+</div></div>
+<div id="rhs"><div id="rhs_body"><span class="page">414</span>
+<p class="parthead">IV</p>
+<p class="title">Be patient with a Fool.</p>
+<p class="stanza"><span class="line">The wise man’s patience is a fool’s mere due,</span>
+<span class="line">Because to chide the creature were to be,</span>
+<span class="line">Like one who, passing a fair orchard through,</span>
+<span class="line">Should cast a stone up at a fruitless tree:</span>
+<span class="line">And one who such a <span class="unclear">silly</span> deed should do,</span>
+<span class="line">Were for the time as great a fool as he!</span></p>
+</div></div></div>
+</body></html>
