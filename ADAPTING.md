@@ -10,6 +10,8 @@ You need to add html\_strip.js, refine_tree.js and optionally synchro\_scroll.js
 	  window.calc_alignments = calc_alignments;
 	</script>
 
+The Javascript module ukkonen.js must also be present in the bin directory because it is loaded from refine_tree.js.
+
 In the body of your page you will need two &lt;div&gt; elements to hold the left and right sides of 
 the comparison. Give them IDs so you can fetch their HTML contents:
 
