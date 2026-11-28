@@ -3,14 +3,12 @@ A minimal implementation of uk-compare can be found at https://uk-compare.ecdosi
 
 You need to add html\_strip.js, refine_tree.js and optionally synchro\_scroll.js, which can be found in the bin directory, to your HTML &lt;head&gt; element:
 
-    <script src="html_strip.js"></script>
     <script src="../bin/html_strip.js"></script>
 	<script src="../bin/synchro_scroll.js"></script>
 	<script type="module">
 	  import { calc_alignments } from '../bin/refine_tree.js';
 	  window.calc_alignments = calc_alignments;
 	</script>
-    <script src="synchro_scroll.js"></script>
 
 In the body of your page you will need two &lt;div&gt; elements to hold the left and right sides of 
 the comparison. Give them IDs so you can fetch their HTML contents:
