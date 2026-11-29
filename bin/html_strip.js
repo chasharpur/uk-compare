@@ -619,7 +619,8 @@ function html_scan_alignments(html,side){
                 else if ( /[^ \n\t]/.test(token) 
                     || (text_offset>0 
                         && /[^ \n\t]/.test(last_text_token)) ) {
-                    if ( class_name == "aligned" ) {
+                    // text, but not ignoring a repeated space
+                    if ( class_name == "aligned" || class_name == "transposed" ) {
                         if ( Object.hasOwn(alignments,current_key) ) {
                             let obj = alignments[current_key];
                             if ( Object.hasOwn(obj,"text") )
@@ -700,7 +701,7 @@ function html_scan_alignments(html,side){
                     // id follows class
                     else if ( name.toLowerCase() == "id" ) {
                         current_id = value;
-                        if ( class_name == "aligned" ) {
+                        if ( class_name == "aligned" || class_name == "transposed" ) {
                             const regex = /[ad]([0-9]+)[a-z]+/;
                             const m = current_id.match(regex);
                             current_key = m[1];
@@ -710,6 +711,8 @@ function html_scan_alignments(html,side){
                                     obj.start1 = text_offset;
                                 else
                                     obj.start2 = text_offset;
+                                if ( class_name == "transposed" )
+                                    obj.transposed = true;
                                 alignments[current_key] = obj;
                             }
                         }
@@ -767,8 +770,12 @@ function html_export(lhs,rhs,l_url,r_url,sample){
         if ( Object.hasOwn(res2,key) ) {
             let obj1 = res1[key];
             let obj2 = res2[key];
-            if ( obj1.text == obj2.text )
-                alignments.similarities.push({start1:obj1.start1,start2:obj2.start2,text:obj1.text});
+            if ( obj1.text == obj2.text ) {
+                let new_obj = {start1:obj1.start1,start2:obj2.start2,text:obj1.text};
+                if ( Object.hasOwn(obj1,"transposed") && obj1.transposed )
+                    new_obj.transposed = true;
+                alignments.similarities.push(new_obj);
+            }
             else
                 console.log("obj1.text="+obj1.text+" obj2.text="+obj2.text);
         }
