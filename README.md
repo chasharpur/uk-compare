@@ -204,7 +204,7 @@ number of two-way comparisons that can be done is N(N-1)/2. So for 30
 versions this is only 435. That is a lot, but once the results of all 
 two-way comparisons are known it should be possible to build an accurate 
 MVD, or multi-version document, which is just a partial order of text 
-fragments belonging to subsets of the total number of versions. Once in 
+fragments belonging to subsets of the total number of versions[4]. Once in 
 the MVD format it will be possible to instantly display a table of all 
 differences between all versions or between a selection of them.
 
@@ -231,3 +231,5 @@ Algorithmica. 14 (3): 249–260
 Algorithmica Vol. 1 No. 2, 1986, pp. 251-266.
 
 [3] D. Schmidt (2013). [Ukkonen's suffix tree algorithm ](https://programmerspatch.blogspot.com/2013/02/ukkonens-suffix-tree-algorithm.html)
+
+[4] Schmidt, D. and Colomb, R., 2009. A data structure for representing multi-version texts online, *International Journal of Human-Computer Studies*, 67.6, 497-514.
