@@ -3,8 +3,7 @@ A minimal implementation of uk-compare can be found at https://uk-compare.ecdosi
 
 You need to add html\_strip.js, refine_tree.js and optionally synchro\_scroll.js, which can be found in the bin directory, to your HTML &lt;head&gt; element:
 
-    <script src="../bin/refine_tree.js"></script>
-	<script src="../bin/html_strip.js"></script>
+    <script src="../bin/html_strip.js"></script>
 	<script src="../bin/synchro_scroll.js"></script>
 	<script type="module">
 	  import { calc_alignments } from '../bin/refine_tree.js';
