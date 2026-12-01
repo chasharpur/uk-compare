@@ -94,6 +94,8 @@ function change_method() {
 	method = select_method.value;
 	localStorage.setItem("method",method);
 	console.log("method is now "+method);
+	if ( method == "Myers" )
+		alert("Myers can take up to 30 minutes to complete. Refresh to execute.");
 }
 /**
  * Get the numeric value of a css dimension
